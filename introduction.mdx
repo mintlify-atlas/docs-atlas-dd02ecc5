@@ -1,0 +1,77 @@
+---
+title: "Prevent Screen Saver: Block Idle Timeouts on Windows"
+sidebarTitle: "Introduction"
+description: "Prevent Screen Saver is a Windows tray utility that stops the screen saver from activating while you read, monitor, or review content — without simulating any input."
+---
+
+Prevent Screen Saver is a lightweight Windows system tray application designed for moments when you are still working — reading a long document, monitoring a dashboard, reviewing footage, or following a presentation — but are not actively typing or moving the mouse. In those situations, Windows can wrongly treat you as idle and trigger the screen saver or display timeout. This app prevents that from happening cleanly and explicitly, with a single click.
+
+## How It Works
+
+Rather than tricking Windows with fake keystrokes or simulated mouse movements, Prevent Screen Saver calls the native Windows API function `SetThreadExecutionState` to signal that the system should remain in an active execution state. This approach is deliberate: it is fully reversible, leaves no side-effects in other applications, and is the correct mechanism Windows provides for exactly this use case. The moment you deactivate protection, normal Windows idle behavior resumes immediately.
+
+## Who It Is For
+
+Prevent Screen Saver is built for anyone who needs to stay visually engaged with their screen without constant interaction:
+
+- **Readers** working through long documents, articles, or ebooks
+- **Operators and monitors** watching logs, dashboards, or live feeds
+- **Reviewers** following slide decks, videos, or recorded sessions
+- **Anyone** whose workflow involves extended passive viewing periods
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Active / Idle Toggle" icon="toggle-on">
+    Switch between Active (screen saver blocked) and Idle (normal Windows behavior) with a single left-click on the tray icon or via the tray menu.
+  </Card>
+  <Card title="Tray Icon States" icon="eye">
+    The tray icon visually reflects the current state at a glance — distinct icons and tooltips for Active and Idle so you always know whether protection is on.
+  </Card>
+  <Card title="Global Hotkey with Presets" icon="keyboard">
+    Toggle protection from anywhere using a configurable keyboard shortcut. The default preset is **Ctrl+Alt+P**, with additional presets selectable from the tray menu.
+  </Card>
+  <Card title="Start with Windows" icon="power-off">
+    Optionally register the app to launch automatically at Windows startup, so protection is always available without manual intervention.
+  </Card>
+  <Card title="Single-Instance Enforcement" icon="lock">
+    A named mutex ensures only one instance runs at a time. Launching a second instance exits silently without error dialogs or duplicate tray icons.
+  </Card>
+  <Card title="Persistent JSON Settings" icon="floppy-disk">
+    Your preferences — hotkey preset, last protection state, and startup behavior — are saved automatically to a JSON file in `%LocalAppData%\PreventScreenSaver\`.
+  </Card>
+  <Card title="Diagnostics Log" icon="file-lines">
+    Basic diagnostics logging helps you trace app behavior and troubleshoot issues if anything unexpected occurs.
+  </Card>
+  <Card title="Help and About Dialogs" icon="circle-info">
+    Built-in Help and About dialogs are accessible directly from the tray menu — no external documentation required for everyday use.
+  </Card>
+</CardGroup>
+
+## Distribution Packages
+
+Prevent Screen Saver is available in two forms to suit different preferences:
+
+- **Installer** (`PreventScreenSaver-Setup-x64.exe`) — Recommended for most users. Installs via a standard Windows setup wizard, creates Start Menu entries, and supports clean uninstallation through Windows Add/Remove Programs.
+- **Portable ZIP** (`PreventScreenSaver-win-x64.zip`) — Extract and run anywhere, no installation or administrator rights required. Ideal for restricted environments or users who prefer not to modify the system.
+
+Both packages are self-contained and target **Windows x64**. No separate .NET runtime installation is needed.
+
+<Note>
+  Prevent Screen Saver is a **Windows-only** application. It relies on the `SetThreadExecutionState` Windows API, which has no equivalent on macOS or Linux.
+</Note>
+
+## Current Version
+
+The current release is **version 0.2.0**, available from the [GitHub Releases page](https://github.com/proteo5/Prevent-Screen-Saver/releases/latest).
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Download the installer or portable ZIP and get the app running on your system in minutes.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Activate protection, configure a hotkey, and enable Start with Windows — all in under five minutes.
+  </Card>
+</CardGroup>

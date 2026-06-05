@@ -1,0 +1,108 @@
+---
+title: "Configure and Use Global Keyboard Shortcuts"
+sidebarTitle: "Hotkeys"
+description: "Assign a global hotkey to toggle Prevent Screen Saver protection from anywhere on your desktop — no tray interaction needed. Default shortcut is Ctrl+Alt+P."
+---
+
+Prevent Screen Saver supports a global keyboard shortcut that toggles protection between Active and Idle from any foreground application — you never need to leave your current window or reach for the tray icon. The hotkey is enabled by default using the **Ctrl+Alt+P** preset, and you can switch to a different combination or disable it entirely from the tray menu.
+
+## How the Hotkey Works
+
+Pressing the registered shortcut fires a toggle action that mirrors what clicking the tray icon does. If protection is currently idle, the shortcut activates it. If protection is active, the shortcut deactivates it. The tray icon, tray tooltip, and main window status all update immediately to reflect the new state, exactly as they would when using the tray controls.
+
+The hotkey is registered system-wide using the Windows `RegisterHotKey` API, which means it works even when the Prevent Screen Saver window is hidden or the app is running entirely in the background.
+
+<Warning>
+  The **NoRepeat** flag is always applied when registering the hotkey. Holding the key combination down will not repeatedly fire the toggle — only the first keypress is recognized until the keys are released and pressed again.
+</Warning>
+
+## Default Shortcut
+
+The default hotkey is **Ctrl+Alt+P**, registered as preset `ctrl-alt-p`. The hotkey is **enabled by default** when the app is first launched and after every restart, unless you have explicitly disabled it or changed the preset in settings.
+
+## Available Presets
+
+Five built-in presets are available. You can switch between them at any time from the tray menu.
+
+| Preset ID | Key Combination |
+|---|---|
+| `ctrl-alt-p` | **Ctrl+Alt+P** *(default)* |
+| `ctrl-shift-f12` | **Ctrl+Shift+F12** |
+| `ctrl-shift-f11` | **Ctrl+Shift+F11** |
+| `ctrl-shift-f10` | **Ctrl+Shift+F10** |
+| `ctrl-shift-f9` | **Ctrl+Shift+F9** |
+
+<Tip>
+  If the default **Ctrl+Alt+P** shortcut conflicts with another application you use regularly, switch to one of the function-key presets. Ctrl+Shift+F9 through Ctrl+Shift+F12 are less commonly claimed by other software.
+</Tip>
+
+## Changing the Active Preset
+
+<Steps>
+  <Step title="Right-click the tray icon">
+    Open the context menu by right-clicking the Prevent Screen Saver tray icon.
+  </Step>
+  <Step title="Open the Hotkey submenu">
+    Hover over **Hotkey** to expand the submenu. The currently active preset is shown with a checkmark.
+  </Step>
+  <Step title="Select a new preset">
+    Click any preset that is not already checked. The app unregisters the old shortcut, registers the new one immediately, and shows a balloon notification confirming the change: *"New shortcut: Ctrl+Shift+F12."*
+  </Step>
+</Steps>
+
+If the hotkey is currently **disabled** when you select a preset, the new preset is saved to settings and confirmed by a balloon notification, but no registration is attempted until you re-enable the hotkey.
+
+## Enabling and Disabling the Hotkey
+
+<Steps>
+  <Step title="Right-click the tray icon">
+    Open the context menu.
+  </Step>
+  <Step title="Open the Hotkey submenu">
+    Hover over **Hotkey**.
+  </Step>
+  <Step title="Click Enable">
+    The **Enable** item is a checked toggle. Clicking it flips the hotkey on or off:
+    - **Checking it** registers the selected preset and shows a notification: *"Active shortcut: Ctrl+Alt+P."*
+    - **Unchecking it** unregisters the shortcut and shows a notification: *"Keyboard toggle is turned off."*
+  </Step>
+</Steps>
+
+## What Happens When Registration Fails
+
+If another application has already claimed the selected key combination, `RegisterHotKey` will fail. Prevent Screen Saver handles this gracefully:
+
+<CardGroup cols={2}>
+  <Card title="App continues normally" icon="circle-check">
+    The failure does not crash or disable the app. All tray menu controls continue to work as usual.
+  </Card>
+  <Card title="You are notified" icon="bell">
+    A balloon notification appears: *"Could not register [shortcut]. Use tray controls or choose another preset."* An error dialog also explains the issue.
+  </Card>
+  <Card title="Failure is logged" icon="file-lines">
+    The exact Win32 error code is written to the diagnostics log so you can trace the cause if needed.
+  </Card>
+  <Card title="Hotkey is marked disabled" icon="toggle-off">
+    If registration fails when enabling the hotkey, the enabled flag is automatically set back to `false` and saved, keeping settings consistent.
+  </Card>
+</CardGroup>
+
+## Persisted Settings
+
+The hotkey configuration is saved automatically to `settings.json` whenever a change is made. No manual save step is required.
+
+```json settings.json
+{
+  "HotkeyEnabled": true,
+  "HotkeyPresetId": "ctrl-alt-p"
+}
+```
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| `HotkeyEnabled` | `bool` | `true` | Whether the global hotkey is registered at startup. |
+| `HotkeyPresetId` | `string` | `ctrl-alt-p` | The ID of the selected key combination preset. |
+
+If an unrecognized `HotkeyPresetId` is found in settings at startup (for example, from a corrupted or manually edited file), the app automatically falls back to the default `ctrl-alt-p` preset and saves the corrected value.
+
+See [Startup Settings](/guides/startup-settings) for the full settings file structure and file location.

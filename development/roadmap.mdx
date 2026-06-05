@@ -1,0 +1,83 @@
+---
+title: "Prevent Screen Saver Roadmap and Release History"
+sidebarTitle: "Roadmap"
+description: "Track completed milestones and planned features for Prevent Screen Saver, from the v0.1.0 tray MVP through the global hotkey release in v0.2.0 and beyond."
+---
+
+Prevent Screen Saver follows an incremental release model — each version ships a small, well-defined set of features that are fully tested before the next iteration begins. This page documents what has shipped, what is planned, and how to contribute.
+
+## Current Release — v0.2.0
+
+Version 0.2.0 is the current stable release. It builds on the v0.1.0 tray MVP with the addition of a global hotkey system, delivering keyboard-driven toggle without requiring any mouse interaction with the tray.
+
+<CardGroup cols={2}>
+  <Card title="Global Hotkey Toggle" icon="keyboard">
+    Press a keyboard shortcut from anywhere on the desktop to activate or deactivate screen saver protection instantly, without opening the tray menu.
+  </Card>
+  <Card title="Five Built-in Presets" icon="list">
+    Choose from Ctrl+Alt+P (default), Ctrl+Shift+F12, Ctrl+Shift+F11, Ctrl+Shift+F10, or Ctrl+Shift+F9 via the tray Hotkey submenu.
+  </Card>
+  <Card title="Hotkey Enable/Disable" icon="toggle-on">
+    Toggle the hotkey on or off from the tray menu without changing the selected preset. The preference is persisted across restarts.
+  </Card>
+  <Card title="Tray Balloon Notifications" icon="bell">
+    A system tray balloon appears when the hotkey is enabled, disabled, or when a new preset is selected, confirming the active shortcut.
+  </Card>
+</CardGroup>
+
+### All Features in v0.2.0
+
+v0.2.0 includes everything from the v0.1.0 foundation plus the hotkey system:
+
+<Accordion title="v0.1.0 Foundation Features (included in v0.2.0)">
+  - **Tray icon with two visual states** — grey pause icon when idle, green checkmark icon when active. Both icons are generated programmatically at runtime.
+  - **Left-click tray toggle** — clicking the tray icon toggles between Active and Idle protection states.
+  - **Tray context menu** — Activate, Deactivate, Open, Start with Windows, Hotkey, Help, About, and Exit actions.
+  - **`SetThreadExecutionState` protection** — uses `ES_CONTINUOUS | ES_DISPLAY_REQUIRED` to prevent screen saver activation without simulating any keyboard or mouse input.
+  - **Start with Windows** — reads and writes `HKCU\...\Run` to control auto-launch. No admin rights required.
+  - **Single-instance guard** — a named Mutex (`PreventScreenSaver.SingleInstance`) prevents multiple copies from running simultaneously.
+  - **Settings persistence** — `StartMinimized`, `LastProtectionActive`, `HotkeyEnabled`, and `HotkeyPresetId` are saved to `%LocalAppData%\PreventScreenSaver\settings.json`.
+  - **Diagnostics log** — timestamped entries appended to `%LocalAppData%\PreventScreenSaver\log.txt` for all lifecycle events.
+  - **Help and About dialogs** — built-in Windows Forms dialogs accessible from the tray menu.
+  - **Clean shutdown** — protection is always stopped and the hotkey is unregistered before the application exits or the session ends.
+</Accordion>
+
+## Planned Features
+
+The following items are on the roadmap for future releases, drawn from the project's README:
+
+<CardGroup cols={2}>
+  <Card title="Background-Only Launch Mode" icon="terminal">
+    A startup argument that launches the application directly to the tray without ever showing the main window, useful for auto-start scenarios.
+  </Card>
+  <Card title="Automated Checks and Tests" icon="flask">
+    Lightweight automated validation to cover settings parsing, toggle routing logic, and service lifecycle behavior.
+  </Card>
+  <Card title="Signed Installer and Release Workflow" icon="shield-check">
+    Code-signed installer and a repeatable automated release pipeline to improve trust and distribution reliability.
+  </Card>
+  <Card title="Expanded Configuration Options" icon="sliders">
+    Additional user-facing settings surfaced through the application UI, beyond the current hotkey and startup options.
+  </Card>
+</CardGroup>
+
+<Note>
+  The `docs/implementation-plan.md` and `docs/hotkey-plan.md` files in the repository contain the detailed design rationale behind the existing v0.1.0 and v0.2.0 implementations — including the options that were considered and rejected (such as simulated keyboard input and mouse movement) in favor of the `SetThreadExecutionState` approach.
+</Note>
+
+## Contributing
+
+Contributions and feedback are welcome. The project is MIT-licensed and hosted on GitHub.
+
+<CardGroup cols={2}>
+  <Card title="Open an Issue" icon="circle-exclamation" href="https://github.com/proteo5/Prevent-Screen-Saver/issues">
+    Report a bug or request a feature at the GitHub issue tracker. Include reproduction steps for bugs or a clear description of the desired behavior for feature requests.
+  </Card>
+  <Card title="View the Repository" icon="github" href="https://github.com/proteo5/Prevent-Screen-Saver">
+    Browse the source, read the implementation docs, and follow release activity on GitHub.
+  </Card>
+</CardGroup>
+
+### License
+
+Prevent Screen Saver is released under the [MIT License](https://github.com/proteo5/Prevent-Screen-Saver/blob/main/LICENSE). You are free to use, modify, and distribute the source under the terms of that license.

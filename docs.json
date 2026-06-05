@@ -1,72 +1,66 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Prevent Screen Saver",
+  "theme": "almond",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#3797cf",
+    "light": "#052744",
+    "dark": "#d5ecf6"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
+  "favicon": "https://media.brand.dev/f6c1302b-3f1f-48cf-b600-7dc09d8e7ea6.png",
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "https://media.brand.dev/1e23e3ef-6ef9-46b0-964a-c57b0aa2da0a.png",
+    "dark": "https://media.brand.dev/1e23e3ef-6ef9-46b0-964a-c57b0aa2da0a.png"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/proteo5/Prevent-Screen-Saver"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/proteo5/Prevent-Screen-Saver"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Using the App",
+            "pages": [
+              "guides/tray-controls",
+              "guides/hotkeys",
+              "guides/startup-settings"
+            ]
+          },
+          {
+            "group": "How It Works",
+            "pages": [
+              "guides/how-it-works",
+              "guides/diagnostics"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "development/build-from-source",
+              "development/project-structure",
+              "development/roadmap"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

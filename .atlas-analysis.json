@@ -1,0 +1,77 @@
+{
+  "projectType": "general",
+  "projectName": "Prevent Screen Saver",
+  "projectDescription": "A lightweight Windows system tray application that prevents the screen saver from activating while you are present but not actively using keyboard or mouse input.",
+  "theme": "almond",
+  "primaryColor": "#3797cf",
+  "lightColor": "#052744",
+  "darkColor": "#d5ecf6",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Using the App",
+            "pages": [
+              "guides/tray-controls",
+              "guides/hotkeys",
+              "guides/startup-settings"
+            ]
+          },
+          {
+            "group": "How It Works",
+            "pages": [
+              "guides/how-it-works",
+              "guides/diagnostics"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "development/build-from-source",
+              "development/project-structure",
+              "development/roadmap"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Prevents screen saver activation using the Windows SetThreadExecutionState API — no simulated input",
+    "System tray icon with Active/Idle visual states and context menu controls",
+    "Global hotkey toggle with five selectable keyboard presets (default: Ctrl+Alt+P)",
+    "Start with Windows support via current-user Run registry key",
+    "Single-instance enforcement with mutex guard",
+    "Persistent settings stored as JSON in LocalApplicationData",
+    "Basic diagnostics log written to LocalApplicationData/PreventScreenSaver/log.txt",
+    "Built-in Help and About dialogs",
+    "Available as installer (Inno Setup) and portable ZIP package"
+  ],
+  "publicApiSurface": [
+    "ScreenSaverProtectionService.StartProtection()",
+    "ScreenSaverProtectionService.StopProtection()",
+    "ScreenSaverProtectionService.IsProtectionActive",
+    "GlobalHotkeyService.TryRegister(windowHandle, id, modifiers, key, out errorMessage)",
+    "GlobalHotkeyService.Unregister()",
+    "GlobalHotkeyService.IsRegistered",
+    "HotkeyPresets.All — IReadOnlyList of available presets",
+    "HotkeyPresets.Resolve(id) — returns matching preset or default",
+    "HotkeyPresets: CtrlAltPId, CtrlShiftF12Id, CtrlShiftF11Id, CtrlShiftF10Id, CtrlShiftF9Id",
+    "AppSettingsStore.Load() / .Save()",
+    "AppSettingsStore properties: StartMinimized, LastProtectionActive, HotkeyEnabled, HotkeyPresetId",
+    "AppSettingsStore.SettingsPath — %LocalAppData%/PreventScreenSaver/settings.json",
+    "StartupRegistrationService.IsEnabled() / .SetEnabled(bool)",
+    "DiagnosticsLog.Write(message)",
+    "DiagnosticsLog.LogPath — %LocalAppData%/PreventScreenSaver/log.txt"
+  ]
+}
