@@ -1,7 +1,7 @@
 ---
-title: "How Prevent Screen Saver Blocks the Screen Saver"
+title: "How Prevent Screen Saver Blocks Screen Saver Activation"
 sidebarTitle: "How It Works"
-description: "Prevent Screen Saver calls the Windows SetThreadExecutionState API to hold an active display execution state — no simulated input, no cursor movement, nothing intrusive."
+description: "Prevent Screen Saver uses the Windows SetThreadExecutionState API to keep the display active — no fake input, no cursor movement, nothing intrusive."
 ---
 
 Prevent Screen Saver keeps the screen saver at bay by making a single Windows API call when protection is activated. There are no timers firing every few seconds, no synthetic keystrokes, and no cursor movement — the operating system simply receives a flag telling it that the display should be kept active, and it respects that request for as long as the app holds it.
@@ -30,14 +30,23 @@ private const uint EsDisplayRequired = 0x00000002;
 public bool StartProtection()
 {
     uint result = SetThreadExecutionState(EsContinuous | EsDisplayRequired);
-    if (result == 0) return false;
+
+    if (result == 0)
+    {
+        return false;
+    }
+
     protectionActive = true;
     return true;
 }
 
 public void StopProtection()
 {
-    if (!protectionActive) return;
+    if (!protectionActive)
+    {
+        return;
+    }
+
     SetThreadExecutionState(EsContinuous);
     protectionActive = false;
 }

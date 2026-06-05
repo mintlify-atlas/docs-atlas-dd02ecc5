@@ -1,5 +1,5 @@
 ---
-title: "Install Prevent Screen Saver on Windows"
+title: "Install Prevent Screen Saver: Windows x64 Setup Guide"
 sidebarTitle: "Installation"
 description: "Download and install Prevent Screen Saver using the Inno Setup installer or extract the portable ZIP package. Both packages target Windows x64."
 ---
@@ -10,7 +10,7 @@ Prevent Screen Saver is distributed as two packages — a traditional Windows in
 
 - **Operating system:** Windows x64
 - **Runtime:** None — both packages are self-contained
-- **Administrator rights:** Required only for the installer if you choose a system-wide install location; the portable ZIP never requires elevated permissions
+- **Administrator rights:** Not required — the installer uses `PrivilegesRequired=lowest` and installs per-user without requesting elevation; the portable ZIP likewise never requires elevated permissions
 
 ## Download
 
@@ -34,13 +34,13 @@ Both packages are available from the latest GitHub release:
         Visit the [latest release page](https://github.com/proteo5/Prevent-Screen-Saver/releases/latest) and download `PreventScreenSaver-Setup-x64.exe`.
       </Step>
       <Step title="Run the setup wizard">
-        Double-click `PreventScreenSaver-Setup-x64.exe` to launch the installer. Windows may show a User Account Control (UAC) prompt depending on your chosen install location — click **Yes** to proceed.
+        Double-click `PreventScreenSaver-Setup-x64.exe` to launch the installer. No UAC elevation prompt is shown — the installer runs entirely under your current user account without requiring administrator rights.
       </Step>
       <Step title="Accept the license agreement">
         Read and accept the MIT License agreement on the license page, then click **Next** to continue.
       </Step>
       <Step title="Choose an install location">
-        The default install directory is `%ProgramFiles%\Prevent Screen Saver`. You can change this to any folder you prefer. Click **Next** when ready.
+        The default install directory resolves to a per-user location (for example, `%LocalAppData%\Programs\Prevent Screen Saver`) because the installer runs without administrator rights. You can change this to any folder you have write access to. Click **Next** when ready.
       </Step>
       <Step title="Optionally create a desktop shortcut">
         On the **Select Additional Tasks** page, check **Create a desktop shortcut** if you want a shortcut placed on your desktop. This option is unchecked by default. Click **Next** to proceed.

@@ -1,14 +1,14 @@
 ---
 title: "Prevent Screen Saver Project Structure and Architecture"
 sidebarTitle: "Project Structure"
-description: "Explore the source layout, key classes, and internal service boundaries of the Prevent Screen Saver Windows Forms application."
+description: "Explore the source layout, key classes, and internal service boundaries of the Prevent Screen Saver Windows Forms application on .NET 10."
 ---
 
 Prevent Screen Saver is a single-project .NET 10 Windows Forms application. Its source is organized into focused, single-responsibility classes that are composed inside `Form1`, which acts as the central coordinator between the tray UI and the underlying services. This page documents the repository layout, the purpose of each class, and the key internal types exposed by the service layer.
 
 ## Repository Layout
 
-```
+```text
 Prevent-Screen-Saver/
 ├── Prevent-Screen-Saver.slnx           # Solution file
 ├── installer/
@@ -186,7 +186,7 @@ This service reads and writes the `HKEY_CURRENT_USER\Software\Microsoft\Windows\
 
 `DiagnosticsLog` appends timestamped entries to `%LocalAppData%\PreventScreenSaver\log.txt`. Each line is formatted as:
 
-```
+```text
 yyyy-MM-dd HH:mm:ss zzz <message>
 ```
 

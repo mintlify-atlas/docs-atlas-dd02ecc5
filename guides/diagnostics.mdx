@@ -1,5 +1,5 @@
 ---
-title: "Reading the Prevent Screen Saver Diagnostics Log"
+title: "Diagnostics Log Reference for Prevent Screen Saver"
 sidebarTitle: "Diagnostics"
 description: "Prevent Screen Saver writes a plain-text log of all key lifecycle events to %LocalAppData%\\PreventScreenSaver\\log.txt for troubleshooting."
 ---
@@ -49,7 +49,7 @@ The table below lists every message the app can write, grouped by category.
 | Event message | When it appears |
 |---|---|
 | `Hotkey registered: <preset name>.` | A global hotkey preset was successfully registered on startup. |
-| `Hotkey registration failed for <preset name>: <Win32 error code>.` | Registration failed — another application may already hold that key combination. The Win32 error code is included to aid diagnosis. |
+| `Hotkey registration failed for <preset name>: <error message>` | Registration failed — another application may already hold that key combination. The error message from the failed registration attempt is included to aid diagnosis. |
 | `Hotkey enabled.` | The user turned the hotkey on from the tray menu. |
 | `Hotkey disabled.` | The user turned the hotkey off from the tray menu. |
 | `Hotkey preset selected: <name>.` | The user selected a hotkey preset while the hotkey is enabled. |
@@ -61,7 +61,8 @@ The table below lists every message the app can write, grouped by category.
 | `Startup protection restore failed.` | The app tried to restore the last active state on launch but `StartProtection()` failed. |
 | `Start with Windows enabled.` | The current-user Run registry key was written successfully. |
 | `Start with Windows disabled.` | The current-user Run registry key was removed. |
-| `Startup state read failed: <error>.` | The app could not read the saved protection state from the registry on launch. |
+| `Start with Windows update failed: <error>` | The registry write or delete for the current-user Run key failed. The exception message is appended. |
+| `Startup state read failed: <error>` | The app could not read the startup registration state from the registry. The exception message is appended. |
 | `Application exit requested.` | The user selected **Exit** from the tray menu or a session-ending event was received. |
 
 <Note>
